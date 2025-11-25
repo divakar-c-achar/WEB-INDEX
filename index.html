@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Tails Rescue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4a90e2;
+            --primary-dark: #3a7bc8;
+            --secondary: #ff7e5f;
+            --light: #f9f9f9;
+            --dark: #333;
+            --gray: #666;
+            --light-gray: #eee;
+            --success: #28a745;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e86a4a;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Pets Section */
+        .pets-section {
+            background-color: white;
+        }
+        
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pet-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .pet-image {
+            height: 250px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .pet-info {
+            padding: 1.5rem;
+        }
+        
+        .pet-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 1.4rem;
+        }
+        
+        .pet-info .pet-meta {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .pet-info p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background-color: #ddd;
+            border-radius: 10px;
+            background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Services Section */
+        .services-section {
+            background-color: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            transition: color 0.3s;
+        }
+        
+        .service-card:hover h3 {
+            color: var(--primary);
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-link {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .service-link::after {
+            content: '→';
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover .service-link::after {
+            transform: translateX(5px);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--light);
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            margin-right: 2rem;
+        }
+        
+        .footer-column:last-child {
+            margin-right: 0;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #ccc;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .chatbot-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .chatbot-toggle i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chatbot-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chatbot-header h3 i {
+            font-size: 1.2rem;
+        }
+        
+        .close-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .close-chatbot:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            line-height: 1.4;
+            position: relative;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background-color: var(--light-gray);
+            color: var(--dark);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            background-color: var(--light-gray);
+            border-radius: 18px;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--gray);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            margin-right: 0.5rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        .chatbot-input input:focus {
+            border-color: var(--primary);
+        }
+        
+        .chatbot-input button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .chatbot-input button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0 1rem 1rem;
+        }
+        
+        .quick-action {
+            background-color: var(--light);
+            border: 1px solid var(--light-gray);
+            border-radius: 15px;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-action:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* TTS Controls */
+        .tts-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-top: 1px solid var(--light-gray);
+            background-color: var(--light);
+        }
+        
+        .tts-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tts-btn:hover {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+        
+        .tts-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .tts-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            animation: modalAppear 0.3s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .close-modal:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .modal-icon {
+            text-align: center;
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-form {
+            margin-top: 2rem;
+        }
+        
+        .modal-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-form .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .modal-form .form-group input,
+        .modal-form .form-group textarea,
+        .modal-form .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .modal-form .form-group input:focus,
+        .modal-form .form-group textarea:focus,
+        .modal-form .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .modal-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+        
+        .modal-info {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-info h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .modal-info ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .modal-info li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .modal-info li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* Checkbox styles */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-column {
+                margin-right: 0;
+                margin-bottom: 2rem;
+            }
+            
+            .chatbot-container {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Paws & Tails Rescue</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#pets">Available Pets</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+   
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div>
+                <h1>Find Your New Best Friend</h1>
+                <p>We rescue, rehabilitate, and rehome animals in need. Help us give them a second chance at life.</p>
+                <a href="#pets" class="btn">View Available Pets</a>
+                <a href="#contact" class="btn btn-secondary">Get Involved</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets Section -->
+    <section class="pets-section section-padding" id="pets">
+        <div class="container">
+            <h2 class="section-title">Pets Available for Adoption</h2>
+            <div class="pets-grid">
+                <div class="pet-card">
+                    <div class="pet-image" style="background-image: url('https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')"></div>
+                    <div class="pet-info">
+                        <h3>Max</h3>
+                        <div class="pet-meta">Golden Retriever • 2 years old • Male</div>
+                        <p>Friendly and energetic, loves playing fetch. Good with children and other dogs.</p>
+                        <button class="btn adopt-btn" data-pet="Max">Adopt Me</button>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <div class="pet-image" style="background-image: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')"></div>
+                    <div class="pet-info">
+                        <h3>Luna</h3>
+                        <div class="pet-meta">Domestic Shorthair • 1 year old • Female</div>
+                        <p>Playful and affectionate, gets along with other cats. Loves chasing toys.</p>
+                        <button class="btn adopt-btn" data-pet="Luna">Adopt Me</button>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <div class="pet-image" style="background-image: url('https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')"></div>
+                    <div class="pet-info">
+                        <h3>Buddy</h3>
+                        <div class="pet-meta">Mixed Breed • 3 years old • Male</div>
+                        <p>Calm and loyal, great with children and other pets. House-trained and knows basic commands.</p>
+                        <button class="btn adopt-btn" data-pet="Buddy">Adopt Me</button>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <div class="pet-image" style="background-image: url('https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')"></div>
+                    <div class="pet-info">
+                        <h3>Mittens</h3>
+                        <div class="pet-meta">Siamese Mix • 2 years old • Female</div>
+                        <p>Curious and vocal, loves attention and cuddles. Would do best as the only pet.</p>
+                        <button class="btn adopt-btn" data-pet="Mittens">Adopt Me</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <h2 class="section-title">About Our Rescue</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Paws & Tails Rescue was founded in 2010 with a mission to save animals from high-kill shelters and provide them with loving forever homes. Our dedicated team of volunteers works tirelessly to ensure every animal receives proper medical care, training, and socialization.</p>
+                    <p>We believe every pet deserves a second chance. Through our adoption programs, community education, and spay/neuter initiatives, we're working towards a future where every animal has a safe and loving home.</p>
+                    <p>Since our founding, we've successfully placed over 5,000 pets in forever homes and continue to rescue hundreds of animals each year.</p>
+                    <a href="#contact" class="btn">Get Involved</a>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section section-padding" id="services">
+        <div class="container">
+            <h2 class="section-title">How You Can Help</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="openModal('adoptModal')">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Adopt</h3>
+                    <p>Give a homeless pet a second chance at life by providing a loving forever home.</p>
+                    <a class="service-link">Learn More</a>
+                </div>
+                <div class="service-card" onclick="openModal('fosterModal')">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Foster</h3>
+                    <p>Provide temporary care for pets until they find their forever families.</p>
+                    <a class="service-link">Learn More</a>
+                </div>
+                <div class="service-card" onclick="openModal('donateModal')">
+                    <div class="service-icon">
+                        <i class="fas fa-donate"></i>
+                    </div>
+                    <h3>Donate</h3>
+                    <p>Your financial support helps us provide medical care, food, and shelter for our animals.</p>
+                    <a class="service-link">Learn More</a>
+                </div>
+                <div class="service-card" onclick="openModal('volunteerModal')">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Volunteer</h3>
+                    <p>Join our team of dedicated volunteers and make a difference in an animal's life.</p>
+                    <a class="service-link">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address</strong>
+                                <p>123 Rescue Lane, Pet City, PC 12345</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <p>(555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>info@pawsandtailsrescue.org</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Hours</strong>
+                                <p>Tuesday-Sunday: 10am - 6pm</p>
+                                <p>Closed Mondays</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="adoption">Adoption Inquiry</option>
+                                <option value="volunteer">Volunteering</option>
+                                <option value="donation">Donation</option>
+                                <option value="foster">Fostering</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paws & Tails Rescue</h3>
+                    <p>We are a non-profit organization dedicated to rescuing and rehoming animals in need. Our mission is to give every animal a second chance at a happy life.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#pets">Available Pets</a>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Rescue Lane, Pet City, PC 12345</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@pawsandtailsrescue.org</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Paws & Tails Rescue. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Rescue Assistant</h3>
+            <button class="close-chatbot" id="closeChatbot">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                Hello! I'm your pet rescue assistant. How can I help you today? You can ask about adoption, volunteering, donations, or our available pets.
+            </div>
+        </div>
+        <div class="quick-actions" id="quickActions">
+            <div class="quick-action" data-action="adoption">Adoption Process</div>
+            <div class="quick-action" data-action="volunteer">Volunteer</div>
+            <div class="quick-action" data-action="donate">Donate</div>
+            <div class="quick-action" data-action="pets">Available Pets</div>
+        </div>
+        <div class="tts-controls">
+            <span class="tts-label">Text-to-Speech:</span>
+            <button class="tts-btn" id="ttsToggle" title="Toggle speech">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button class="tts-btn" id="ttsStop" title="Stop speech">
+                <i class="fas fa-stop"></i>
+            </button>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message...">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Adoption Modal -->
+    <div class="modal" id="adoptModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('adoptModal')">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <h2>Adopt a Pet</h2>
+            
+            <div class="modal-info">
+                <h3>Why Adopt?</h3>
+                <p>When you adopt, you're not just getting a new pet - you're saving a life and making space for another animal in need.</p>
+                
+                <h3>Our Adoption Process:</h3>
+                <ul>
+                    <li>Browse available pets online or visit our shelter</li>
+                    <li>Fill out an adoption application</li>
+                    <li>Meet with an adoption counselor</li>
+                    <li>Have a meet-and-greet with your potential pet</li>
+                    <li>Home visit (for some pets)</li>
+                    <li>Finalize adoption and take your new friend home!</li>
+                </ul>
+                
+                <h3>Adoption Fees:</h3>
+                <ul>
+                    <li>Dogs: $150-$300 (includes spay/neuter, vaccinations, microchip)</li>
+                    <li>Cats: $75-$125 (includes spay/neuter, vaccinations, microchip)</li>
+                    <li>Small Animals: $25-$50</li>
+                </ul>
+            </div>
+            
+            <form class="modal-form" id="adoptForm">
+                <h3>Start Your Adoption Journey</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adoptName">Full Name *</label>
+                        <input type="text" id="adoptName" name="adoptName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adoptEmail">Email *</label>
+                        <input type="email" id="adoptEmail" name="adoptEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adoptPhone">Phone *</label>
+                        <input type="tel" id="adoptPhone" name="adoptPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adoptAddress">Address *</label>
+                        <input type="text" id="adoptAddress" name="adoptAddress" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="adoptExperience">Previous Pet Experience</label>
+                    <textarea id="adoptExperience" name="adoptExperience" rows="3" placeholder="Tell us about your experience with pets..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="adoptHome">Housing Situation *</label>
+                    <select id="adoptHome" name="adoptHome" required>
+                        <option value="">Select housing type</option>
+                        <option value="own">Own Home</option>
+                        <option value="rent">Rent (with pet permission)</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn modal-btn">Submit Adoption Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Foster Modal -->
+    <div class="modal" id="fosterModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('fosterModal')">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h2>Become a Foster</h2>
+            
+            <div class="modal-info">
+                <h3>What is Fostering?</h3>
+                <p>Fostering provides temporary homes for pets who aren't yet ready for adoption. This includes:</p>
+                <ul>
+                    <li>Puppies and kittens too young for adoption</li>
+                    <li>Pets recovering from surgery or illness</li>
+                    <li>Animals needing socialization or training</li>
+                    <li>Pets who don't do well in shelter environments</li>
+                </ul>
+                
+                <h3>We Provide:</h3>
+                <ul>
+                    <li>All necessary food and supplies</li>
+                    <li>Veterinary care and medications</li>
+                    <li>Training and behavioral support</li>
+                    <li>24/7 support from our foster team</li>
+                </ul>
+                
+                <h3>You Provide:</h3>
+                <ul>
+                    <li>A safe, loving temporary home</li>
+                    <li>Daily care and socialization</li>
+                    <li>Transportation to vet appointments</li>
+                    <li>Updates on your foster pet's progress</li>
+                </ul>
+            </div>
+            
+            <form class="modal-form" id="fosterForm">
+                <h3>Foster Application</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fosterName">Full Name *</label>
+                        <input type="text" id="fosterName" name="fosterName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fosterEmail">Email *</label>
+                        <input type="email" id="fosterEmail" name="fosterEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fosterPhone">Phone *</label>
+                        <input type="tel" id="fosterPhone" name="fosterPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fosterExperience">Fostering Experience *</label>
+                        <select id="fosterExperience" name="fosterExperience" required>
+                            <option value="">Select experience level</option>
+                            <option value="none">No experience</option>
+                            <option value="some">Some experience</option>
+                            <option value="experienced">Experienced foster</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fosterPetTypes">What types of pets can you foster? *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fosterDogs" name="fosterPetTypes" value="dogs">
+                            <label for="fosterDogs">Dogs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fosterCats" name="fosterPetTypes" value="cats">
+                            <label for="fosterCats">Cats</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fosterSmall" name="fosterPetTypes" value="small">
+                            <label for="fosterSmall">Small Animals</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fosterSpecial" name="fosterPetTypes" value="special">
+                            <label for="fosterSpecial">Special Needs</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fosterHome">Tell us about your home environment *</label>
+                    <textarea id="fosterHome" name="fosterHome" rows="3" required placeholder="Other pets, children, yard, etc."></textarea>
+                </div>
+                <button type="submit" class="btn modal-btn">Submit Foster Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Donation Modal -->
+    <div class="modal" id="donateModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('donateModal')">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-donate"></i>
+            </div>
+            <h2>Make a Donation</h2>
+            
+            <div class="modal-info">
+                <h3>Your Donation Makes a Difference</h3>
+                <p>Every dollar helps us provide:</p>
+                <ul>
+                    <li>$25: Vaccinations for one animal</li>
+                    <li>$50: Spay/neuter surgery</li>
+                    <li>$100: Emergency medical care</li>
+                    <li>$150: One month of food for shelter pets</li>
+                    <li>$300: Life-saving surgery</li>
+                </ul>
+                
+                <h3>Other Ways to Give:</h3>
+                <ul>
+                    <li>Amazon Wishlist items</li>
+                    <li>Corporate matching</li>
+                    <li>Planned giving</li>
+                    <li>Sponsor a kennel</li>
+                </ul>
+            </div>
+            
+            <form class="modal-form" id="donateForm">
+                <h3>Donation Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donorName">Full Name *</label>
+                        <input type="text" id="donorName" name="donorName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorEmail">Email *</label>
+                        <input type="email" id="donorEmail" name="donorEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="donationAmount">Donation Amount ($) *</label>
+                        <input type="number" id="donationAmount" name="donationAmount" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donationType">Donation Type *</label>
+                        <select id="donationType" name="donationType" required>
+                            <option value="">Select type</option>
+                            <option value="one-time">One-time Donation</option>
+                            <option value="monthly">Monthly Donation</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="donationMessage">Message (Optional)</label>
+                    <textarea id="donationMessage" name="donationMessage" rows="3" placeholder="Add a note with your donation..."></textarea>
+                </div>
+                <button type="submit" class="btn modal-btn">Donate Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Volunteer Modal -->
+    <div class="modal" id="volunteerModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('volunteerModal')">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-hands-helping"></i>
+            </div>
+            <h2>Volunteer With Us</h2>
+            
+            <div class="modal-info">
+                <h3>Volunteer Opportunities</h3>
+                <ul>
+                    <li><strong>Animal Care:</strong> Feeding, cleaning, socializing</li>
+                    <li><strong>Dog Walking:</strong> Exercise and training</li>
+                    <li><strong>Adoption Events:</strong> Help pets find homes</li>
+                    <li><strong>Administrative:</strong> Office support</li>
+                    <li><strong>Fundraising:</strong> Events and campaigns</li>
+                    <li><strong>Transport:</strong> Vet visits and transfers</li>
+                </ul>
+                
+                <h3>Requirements:</h3>
+                <ul>
+                    <li>Must be 18+ (16+ with guardian permission)</li>
+                    <li>Commit to at least 4 hours per month</li>
+                    <li>Complete volunteer orientation</li>
+                    <li>Pass background check (for some positions)</li>
+                </ul>
+            </div>
+            
+            <form class="modal-form" id="volunteerForm">
+                <h3>Volunteer Application</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="volunteerName">Full Name *</label>
+                        <input type="text" id="volunteerName" name="volunteerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteerEmail">Email *</label>
+                        <input type="email" id="volunteerEmail" name="volunteerEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="volunteerPhone">Phone *</label>
+                        <input type="tel" id="volunteerPhone" name="volunteerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteerAge">Age *</label>
+                        <input type="number" id="volunteerAge" name="volunteerAge" min="16" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="volunteerInterests">Areas of Interest *</label>
+                    <select id="volunteerInterests" name="volunteerInterests" required>
+                        <option value="">Select interest area</option>
+                        <option value="animal-care">Animal Care</option>
+                        <option value="dog-walking">Dog Walking</option>
+                        <option value="events">Adoption Events</option>
+                        <option value="admin">Administrative</option>
+                        <option value="fundraising">Fundraising</option>
+                        <option value="transport">Transport</option>
+                        <option value="any">Any Area</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="volunteerAvailability">Availability *</label>
+                    <textarea id="volunteerAvailability" name="volunteerAvailability" rows="3" required placeholder="Days/times you're typically available..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="volunteerExperience">Relevant Experience</label>
+                    <textarea id="volunteerExperience" name="volunteerExperience" rows="3" placeholder="Tell us about your experience with animals..."></textarea>
+                </div>
+                <button type="submit" class="btn modal-btn">Submit Volunteer Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Update all form submissions and API calls in your frontend
+        document.addEventListener('DOMContentLoaded', function() {
+            const API_BASE_URL = 'http://localhost:5000/api'; // Change in production
+            
+            // Chatbot functionality
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotContainer = document.getElementById('chatbotContainer');
+            const closeChatbot = document.getElementById('closeChatbot');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const sendMessage = document.getElementById('sendMessage');
+            const quickActions = document.getElementById('quickActions');
+            
+            // Text-to-Speech functionality (keep this from original)
+            let ttsEnabled = false;
+            let currentSpeech = null;
+            
+            // Modal functionality (keep these functions from original)
+            window.openModal = function(modalId) {
+                document.getElementById(modalId).style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            window.closeModal = function(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Text-to-Speech functions (keep from original)
+            function speakText(text) {
+                if (!ttsEnabled) return;
+                
+                if (currentSpeech) {
+                    window.speechSynthesis.cancel();
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                
+                currentSpeech = utterance;
+                window.speechSynthesis.speak(utterance);
+            }
+            
+            function stopSpeech() {
+                window.speechSynthesis.cancel();
+                currentSpeech = null;
+            }
+
+            // Initialize chatbot
+            chatbotToggle.addEventListener('click', function() {
+                chatbotContainer.style.display = 'flex';
+            });
+            
+            closeChatbot.addEventListener('click', function() {
+                chatbotContainer.style.display = 'none';
+            });
+
+            // API call function
+            async function makeAPIRequest(endpoint, method = 'GET', data = null) {
+                try {
+                    const options = {
+                        method,
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    };
+                    
+                    if (data && method !== 'GET') {
+                        options.body = JSON.stringify(data);
+                    }
+                    
+                    const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+                    const result = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(result.error || 'API request failed');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('API Error:', error);
+                    throw error;
+                }
+            }
+
+            // Adoption form submission
+            document.getElementById('adoptForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    applicant: {
+                        name: document.getElementById('adoptName').value,
+                        email: document.getElementById('adoptEmail').value,
+                        phone: document.getElementById('adoptPhone').value,
+                        address: document.getElementById('adoptAddress').value,
+                        experience: document.getElementById('adoptExperience').value,
+                        housing: document.getElementById('adoptHome').value
+                    },
+                    petId: 'current-pet-id', // You'll need to set this dynamically
+                    petName: document.getElementById('adoptPetType').value
+                };
+                
+                try {
+                    const result = await makeAPIRequest('/adopt', 'POST', formData);
+                    alert('Thank you for your adoption application! We will review it and contact you within 3 business days.');
+                    this.reset();
+                    closeModal('adoptModal');
+                } catch (error) {
+                    alert('Error submitting application: ' + error.message);
+                }
+            });
+
+            // Volunteer form submission
+            document.getElementById('volunteerForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('volunteerName').value,
+                    email: document.getElementById('volunteerEmail').value,
+                    phone: document.getElementById('volunteerPhone').value,
+                    age: parseInt(document.getElementById('volunteerAge').value),
+                    interests: [document.getElementById('volunteerInterests').value],
+                    availability: document.getElementById('volunteerAvailability').value,
+                    experience: document.getElementById('volunteerExperience').value
+                };
+                
+                try {
+                    const result = await makeAPIRequest('/volunteer', 'POST', formData);
+                    alert('Thank you for your volunteer application! We will contact you within 5 business days.');
+                    this.reset();
+                    closeModal('volunteerModal');
+                } catch (error) {
+                    alert('Error submitting application: ' + error.message);
+                }
+            });
+
+            // Donation form submission
+            document.getElementById('donateForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    donor: {
+                        name: document.getElementById('donorName').value,
+                        email: document.getElementById('donorEmail').value
+                    },
+                    amount: parseFloat(document.getElementById('donationAmount').value),
+                    type: document.getElementById('donationType').value,
+                    message: document.getElementById('donationMessage').value
+                };
+                
+                try {
+                    const result = await makeAPIRequest('/donate', 'POST', formData);
+                    alert(`Thank you for your generous $${formData.amount} donation! Your support helps save lives.`);
+                    this.reset();
+                    closeModal('donateModal');
+                } catch (error) {
+                    alert('Error processing donation: ' + error.message);
+                }
+            });
+
+            // Contact form submission
+            document.getElementById('contactForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value
+                };
+                
+                try {
+                    const result = await makeAPIRequest('/contact', 'POST', formData);
+                    alert('Thank you for your message! We will get back to you within 2 business days.');
+                    this.reset();
+                } catch (error) {
+                    alert('Error sending message: ' + error.message);
+                }
+            });
+
+            // Load pets from backend
+            async function loadPets() {
+                try {
+                    const pets = await makeAPIRequest('/pets');
+                    // Update the pets grid with dynamic data
+                    updatePetsGrid(pets);
+                } catch (error) {
+                    console.error('Error loading pets:', error);
+                }
+            }
+
+            // Update pets grid function (you'll need to implement this)
+            function updatePetsGrid(pets) {
+                const petsGrid = document.querySelector('.pets-grid');
+                if (!petsGrid) return;
+                
+                // Clear existing static content
+                petsGrid.innerHTML = '';
+                
+                // Add dynamic pets
+                pets.forEach(pet => {
+                    const petCard = `
+                        <div class="pet-card">
+                            <div class="pet-image" style="background-image: url('${pet.image || 'https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'}')"></div>
+                            <div class="pet-info">
+                                <h3>${pet.name}</h3>
+                                <div class="pet-meta">${pet.breed} • ${pet.age} years old • ${pet.gender}</div>
+                                <p>${pet.description}</p>
+                                <button class="btn adopt-btn" data-pet="${pet.name}">Adopt Me</button>
+                            </div>
+                        </div>
+                    `;
+                    petsGrid.innerHTML += petCard;
+                });
+                
+                // Re-attach event listeners to new buttons
+                document.querySelectorAll('.adopt-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const petName = this.getAttribute('data-pet');
+                        openModal('adoptModal');
+                        
+                        // Add message to chatbot
+                        addMessage(`I'm interested in adopting ${petName}`, 'user');
+                        setTimeout(() => {
+                            const response = `That's wonderful! ${petName} is a great pet. I've opened the adoption application for you. Would you like to know more about ${petName} or our adoption process?`;
+                            addMessage(response, 'bot');
+                            if (ttsEnabled) speakText(response);
+                        }, 1000);
+                    });
+                });
+            }
+
+            // Enhanced chatbot with backend integration
+            async function sendUserMessage() {
+                const message = chatbotInput.value.trim();
+                if (message === '') return;
+                
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+                showTypingIndicator();
+                
+                try {
+                    const response = await makeAPIRequest('/chat', 'POST', { message });
+                    removeTypingIndicator();
+                    addMessage(response.response, 'bot');
+                    
+                    // Speak the response if TTS is enabled
+                    if (ttsEnabled) {
+                        speakText(response.response);
+                    }
+                } catch (error) {
+                    removeTypingIndicator();
+                    addMessage("I'm having trouble connecting right now. Please try again later.", 'bot');
+                }
+            }
+
+            // Chatbot helper functions (keep from original)
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+                messageDiv.textContent = text;
+                chatbotMessages.appendChild(messageDiv);
+                
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.classList.add('typing-indicator');
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = `
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                `;
+                chatbotMessages.appendChild(typingDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            function removeTypingIndicator() {
+                const typingIndicator = document.getElementById('typingIndicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+
+            sendMessage.addEventListener('click', sendUserMessage);
+            chatbotInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendUserMessage();
+            });
+
+            // TTS Controls (keep from original)
+            const ttsToggle = document.getElementById('ttsToggle');
+            const ttsStop = document.getElementById('ttsStop');
+            
+            ttsToggle.addEventListener('click', function() {
+                ttsEnabled = !ttsEnabled;
+                this.classList.toggle('active', ttsEnabled);
+            });
+            
+            ttsStop.addEventListener('click', function() {
+                stopSpeech();
+            });
+
+            // Quick action handlers (keep from original)
+            quickActions.querySelectorAll('.quick-action').forEach(action => {
+                action.addEventListener('click', function() {
+                    const actionType = this.getAttribute('data-action');
+                    let message = '';
+                    switch(actionType) {
+                        case 'adoption':
+                            message = "Tell me about the adoption process";
+                            break;
+                        case 'volunteer':
+                            message = "I want to volunteer";
+                            break;
+                        case 'donate':
+                            message = "I'd like to make a donation";
+                            break;
+                        case 'pets':
+                            message = "Show me available pets";
+                            break;
+                    }
+                    
+                    addMessage(message, 'user');
+                    sendUserMessage(); // This will now use the backend
+                });
+            });
+
+            // Load initial data
+            loadPets();
+            
+            // Close modals when clicking outside (keep from original)
+            window.addEventListener('click', function(event) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+
+            // Adoption button handlers
+            document.querySelectorAll('.adopt-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const petName = this.getAttribute('data-pet');
+                    openModal('adoptModal');
+                    
+                    // Add message to chatbot
+                    addMessage(`I'm interested in adopting ${petName}`, 'user');
+                    setTimeout(() => {
+                        const response = `That's wonderful! ${petName} is a great pet. I've opened the adoption application for you. Would you like to know more about ${petName} or our adoption process?`;
+                        addMessage(response, 'bot');
+                        if (ttsEnabled) speakText(response);
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
